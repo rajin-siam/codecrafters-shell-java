@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.List;
 import java.util.Scanner;
 
@@ -16,11 +17,21 @@ public class Main {
                     case "exit" -> System.exit(0);
                     case "echo" -> System.out.println(input.split(" ", 2)[1]);
                     case "type" -> {
-                        String arg = input.split(" ", 2)[1];
-                        System.out.printf(commands.contains(arg)
-                                        ? "%s is a shell builtin%n"
-                                        : "%s: not found%n",
-                                arg);
+                        String commandToCheck = input.split(" ", 2)[1];
+                        if (commands.contains(commandToCheck)) System.out.printf("%s is a shell builtin%n", commandToCheck);
+                        else {
+                            String pathEnv = System.getenv("PATH");
+                            String[] paths = pathEnv != null ? pathEnv.split(File.pathSeparator) : new String[0];
+                            for (String path : paths) {
+                                File dir = new File(path);
+                                File commandFile = new File(dir, commandToCheck);
+                                if (commandFile.exists() && commandFile.canExecute()) {
+                                    System.out.printf("%s is %s%n", commandToCheck, commandFile.getCanonicalPath());
+                                    return;
+                                }
+                            }
+                            System.out.printf("%s: not found%n", commandToCheck);
+                        }
                     }
 
                     default -> System.err.printf("%s: command not found%n", input);
