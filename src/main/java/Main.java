@@ -7,6 +7,9 @@ public class Main {
         while (true) {
             System.out.print("$ ");
             String command = scanner.nextLine();
+            if ("exit".equals(command)) {
+                break;
+            }
             System.out.println(command + ": command not found");
         }
     }
