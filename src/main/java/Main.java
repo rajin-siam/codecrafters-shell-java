@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -74,11 +75,12 @@ public class Main {
                 return;
             }
 
-            String[] cmdArray = new String[args.length];
-            cmdArray[0] = exe.getAbsolutePath();
-            System.arraycopy(args, 1, cmdArray, 1, args.length - 1);
+            List<String> cmdList = new ArrayList<>();
+            cmdList.add(exe.getAbsolutePath());
+            cmdList.addAll(Arrays.asList(args));
+            ProcessBuilder pb = new ProcessBuilder(cmdList);
 
-            ProcessBuilder pb = new ProcessBuilder(cmdArray);
+
             pb.redirectErrorStream(true);
 
             Process process = pb.start();
@@ -90,6 +92,7 @@ public class Main {
                     System.out.println(line);
                 }
             }
+
             process.waitFor();
 
         } catch (Exception e) {
