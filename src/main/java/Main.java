@@ -80,24 +80,16 @@ public class Main {
             return;
         }
 
-        // Build command for ProcessBuilder
-        // First element = full path to executable (OS runs this)
-        // Remaining elements = arguments as user typed
-        String[] cmdArray = new String[args.length];
-        cmdArray[0] = command; // argv[0] = program name
-        if (args.length > 1) {
-            System.arraycopy(args, 1, cmdArray, 1, args.length - 1); // copy real arguments
-        }
+        List<String> cmdList = new ArrayList<>();
+        cmdList.add(exe.getAbsolutePath());
+        cmdList.addAll(Arrays.asList(Arrays.copyOfRange(args, 1, args.length)));
 
-        ProcessBuilder pb = new ProcessBuilder();
-        pb.command().add(exe.getAbsolutePath()); // OS runs the executable
-        pb.command().addAll(Arrays.asList(cmdArray)); // program sees argv[0..n]
-
+        ProcessBuilder pb = new ProcessBuilder(cmdList);
         pb.redirectErrorStream(true);
+
         Process process = pb.start();
 
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(process.getInputStream()))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
