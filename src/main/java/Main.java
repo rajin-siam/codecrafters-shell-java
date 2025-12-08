@@ -17,6 +17,7 @@ public class Main {
                     case "exit" -> System.exit(0);
                     case "echo" -> System.out.println(input.split(" ", 2)[1]);
                     case "type" -> {
+                        boolean isCommand = false;
                         String commandToCheck = input.split(" ", 2)[1];
                         if (commands.contains(commandToCheck)) System.out.printf("%s is a shell builtin%n", commandToCheck);
                         else {
@@ -26,11 +27,12 @@ public class Main {
                                 File dir = new File(path);
                                 File commandFile = new File(dir, commandToCheck);
                                 if (commandFile.exists() && commandFile.canExecute()) {
+                                    isCommand = true;
                                     System.out.printf("%s is %s%n", commandToCheck, commandFile.getAbsolutePath());
                                 }
                             }
 
-                            if (!new File(commandToCheck).exists()) System.out.printf("%s: not found%n", commandToCheck);
+                            if (!isCommand) System.out.printf("%s: not found%n", commandToCheck);
                         }
                     }
 
