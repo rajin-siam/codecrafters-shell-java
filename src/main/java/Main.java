@@ -1,4 +1,8 @@
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -36,11 +40,60 @@ public class Main {
                         }
                     }
 
-                    default -> System.err.printf("%s: command not found%n", input);
+                    default ->  {
+
+                        executeExternalCommand(command, input.split(" "));
+                    }
                 }
 
                 System.out.print("$ ");
             }
+        }
+    }
+
+
+    public static File findInPath(String command) {
+        String pathEnv = System.getenv("PATH");
+        String[] paths = pathEnv != null ? pathEnv.split(File.pathSeparator) : new String[0];
+        for (String path : paths) {
+            File dir = new File(path);
+            File commandFile = new File(dir, command);
+            if (commandFile.exists() && commandFile.canExecute()) {
+                return commandFile;
+            }
+        }
+        return null;
+
+    }
+
+    public static void executeExternalCommand(String command, String[] args) throws IOException {
+        try {
+            File exe = findInPath(command);
+            if (exe == null) {
+                System.err.printf("%s: command not found%n", command);
+                return;
+            }
+
+            String[] cmdArray = new String[args.length];
+            cmdArray[0] = exe.getAbsolutePath();
+            System.arraycopy(args, 1, cmdArray, 1, args.length - 1);
+
+            ProcessBuilder pb = new ProcessBuilder(cmdArray);
+            pb.redirectErrorStream(true);
+
+            Process process = pb.start();
+
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(process.getInputStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+                }
+            }
+            process.waitFor();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }
