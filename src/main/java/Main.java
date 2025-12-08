@@ -28,8 +28,10 @@ public class Main {
                                 if (commandFile.exists() && commandFile.canExecute()) {
                                     System.out.printf("%s is %s%n", commandToCheck, commandFile.getAbsolutePath());
                                 }
+                                else
+                                    System.out.printf("%s: not found%n", commandToCheck);
                             }
-                            System.out.printf("%s: not found%n", commandToCheck);
+
                         }
                     }
 
