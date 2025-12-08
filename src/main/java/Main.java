@@ -80,16 +80,20 @@ public class Main {
             return;
         }
 
-        List<String> cmdList = new ArrayList<>();
-        cmdList.add(exe.getAbsolutePath());
-        cmdList.addAll(Arrays.asList(Arrays.copyOfRange(args, 1, args.length)));
+        StringBuilder cmdBuilder = new StringBuilder();
+        cmdBuilder.append(command);
+        for (int i = 1; i < args.length; i++) {
+            cmdBuilder.append(" ").append(args[i]);
+        }
 
-        ProcessBuilder pb = new ProcessBuilder(cmdList);
+        ProcessBuilder pb = new ProcessBuilder("sh", "-c", cmdBuilder.toString());
+        pb.environment().put("PATH", System.getenv("PATH"));
         pb.redirectErrorStream(true);
 
         Process process = pb.start();
 
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(process.getInputStream()))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
@@ -104,5 +108,6 @@ public class Main {
             Thread.currentThread().interrupt();
         }
     }
+
 
 }
