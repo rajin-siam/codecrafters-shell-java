@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.print("$ ");
-            List<String> commands = List.of("exit", "echo", "type");
+            List<String> commands = List.of("exit", "echo", "type", "pwd");
             while (scanner.hasNextLine()) {
 
                 String input = scanner.nextLine();
@@ -19,6 +19,7 @@ public class Main {
                 switch (command) {
                     case "exit" -> System.exit(0);
                     case "echo" -> System.out.println(input.split(" ", 2)[1]);
+                    case "pwd" -> printCurrentWorkingDirectory();
                     case "type" -> {
                         String commandToCheck = input.split(" ", 2)[1];
                         if (commands.contains(commandToCheck)) {
@@ -76,6 +77,11 @@ public class Main {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    public static void printCurrentWorkingDirectory() {
+        String currentDirectory = System.getProperty("user.dir");
+        System.out.println(currentDirectory);
     }
 
 
