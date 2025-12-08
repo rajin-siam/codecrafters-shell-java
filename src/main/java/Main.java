@@ -42,8 +42,10 @@ public class Main {
                     }
 
                     default ->  {
-
-                        executeExternalCommand(command, input.split(" "));
+                        String[] arguments = input.split(" ");
+                        if (arguments.length > 0) {
+                            executeExternalCommand(arguments);
+                        }
                     }
                 }
 
