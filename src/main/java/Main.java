@@ -27,7 +27,6 @@ public class Main {
                                 File commandFile = new File(dir, commandToCheck);
                                 if (commandFile.exists() && commandFile.canExecute()) {
                                     System.out.printf("%s is %s%n", commandToCheck, commandFile.getAbsolutePath());
-                                    return;
                                 }
                             }
                             System.out.printf("%s: not found%n", commandToCheck);
