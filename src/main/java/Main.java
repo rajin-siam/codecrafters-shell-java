@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.print("$ ");
-            List<String> commands = List.of("exit", "echo", "type", "pwd");
+            List<String> commands = List.of("exit", "echo", "type", "pwd", "cd");
             while (scanner.hasNextLine()) {
 
                 String input = scanner.nextLine();
@@ -20,6 +20,7 @@ public class Main {
                     case "exit" -> System.exit(0);
                     case "echo" -> System.out.println(input.split(" ", 2)[1]);
                     case "pwd" -> printCurrentWorkingDirectory();
+                    case "cd" -> changeDirectory(input.split(" ", 2)[1]);
                     case "type" -> {
                         String commandToCheck = input.split(" ", 2)[1];
                         if (commands.contains(commandToCheck)) {
