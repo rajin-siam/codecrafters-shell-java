@@ -84,5 +84,15 @@ public class Main {
         System.out.println(currentDirectory);
     }
 
+    public static void changeDirectory(String directoryPath) {
+        File newDirectory = new File(directoryPath);
+
+        if (newDirectory.exists() && newDirectory.isDirectory()) {
+            System.setProperty("user.dir", newDirectory.getAbsolutePath());
+        } else {
+            System.err.println("cd: " + directoryPath + ": No such file or directory");
+        }
+    }
+
 
 }
