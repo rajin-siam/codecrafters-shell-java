@@ -85,11 +85,13 @@ public class Main {
         System.out.println(currentDirectory);
     }
 
-    public static void changeDirectory(String directoryPath) {
-        File newDirectory = new File(directoryPath);
+    public static void changeDirectory(String directoryPath) throws IOException {
+        File newDirectory;
+        if(directoryPath.startsWith(File.separator))  newDirectory = new File(directoryPath);
+        else newDirectory = new File(System.getProperty("user.dir")+File.separator+directoryPath);
 
         if (newDirectory.exists() && newDirectory.isDirectory()) {
-            System.setProperty("user.dir", newDirectory.getAbsolutePath());
+            System.setProperty("user.dir", newDirectory.getCanonicalPath());
         } else {
             System.err.println("cd: " + directoryPath + ": No such file or directory");
         }
