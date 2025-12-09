@@ -85,17 +85,24 @@ public class Main {
         System.out.println(currentDirectory);
     }
 
-    public static void changeDirectory(String directoryPath) throws IOException {
-        File newDirectory;
-        if(directoryPath.startsWith(File.separator))  newDirectory = new File(directoryPath);
-        else newDirectory = new File(System.getProperty("user.dir")+File.separator+directoryPath);
+    public static void changeDirectory(String directoryPath) {
+        try {
+            File newDirectory = new File(directoryPath);
 
-        if (newDirectory.exists() && newDirectory.isDirectory()) {
-            System.setProperty("user.dir", newDirectory.getCanonicalPath());
-        } else {
-            System.err.println("cd: " + directoryPath + ": No such file or directory");
+            if (!newDirectory.isAbsolute()) {
+                newDirectory = new File(System.getProperty("user.dir"), directoryPath);
+            }
+
+            if (newDirectory.exists() && newDirectory.isDirectory()) {
+                System.setProperty("user.dir", newDirectory.getCanonicalPath());
+            } else {
+                System.err.println("cd: " + directoryPath + ": No such file or directory");
+            }
+        } catch (IOException e) {
+            System.err.println("cd: Error resolving path: " + e.getMessage());
         }
     }
+
 
 
 }
