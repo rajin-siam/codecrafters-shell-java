@@ -86,6 +86,11 @@ public class Main {
     }
 
     public static void changeDirectory(String directoryPath) {
+
+        if (directoryPath.equals("~")) {
+            directoryPath = System.getenv("HOME");
+        }
+
         try {
             File newDirectory = new File(directoryPath);
 
